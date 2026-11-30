@@ -1,5 +1,5 @@
 {
-  "description": "BOReadyToIssue handleEvidence DeBonisNon - CLAIM closeExamineDigitalCaseProbate CLOSE",
+  "description": "BOReadyToIssue resolveCWEscalation DeBonisNon - CLAIM closeExamineDigitalCaseProbate CLOSE",
   "enabled": true,
   "jurisdiction": "PROBATE",
   "caseType": "GrantOfRepresentation",
@@ -32,7 +32,7 @@
             "destination": "RestEndpoint",
             "template": "minimal-ccd-event-message-probate.json",
             "replacements": {
-              "EventId": "handleEvidence",
+              "EventId": "resolveCWEscalation",
               "NewStateId": "BOReadyToIssue",
               "AdditionalData": {
                 "Data": {
@@ -52,7 +52,8 @@
                       "caseHandoffReason": "OtherReason"
                     }
                   }
-                ]
+                ],
+                "waHandoffReasonList": []
               }
               }
             }
