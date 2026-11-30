@@ -38,7 +38,8 @@
                 "Data": {
                   "evidenceHandled": false,
                   "caseType": "adColligendaBona",
-                  "boHandoffReasonList": []
+                  "boHandoffReasonList": [],
+                  "createTask": true
                 }
               }
             }

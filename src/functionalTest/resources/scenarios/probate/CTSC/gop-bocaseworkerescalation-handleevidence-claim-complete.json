@@ -38,7 +38,8 @@
               "AdditionalData": {
                 "Data": {
                   "evidenceHandled": false,
-                  "caseType": "gop"
+                  "caseType": "gop",
+                  "createTask": true
                 }
               }
             }

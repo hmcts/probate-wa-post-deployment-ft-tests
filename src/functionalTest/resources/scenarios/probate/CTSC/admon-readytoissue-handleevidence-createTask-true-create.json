@@ -108,7 +108,8 @@
                   "Data": {
                     "evidenceHandled": false,
                     "caseType": "admonWill",
-                    "boHandoffReasonList": []
+                    "boHandoffReasonList": [],
+                    "createTask": true
                   }
                 }
               }

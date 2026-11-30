@@ -33,7 +33,7 @@
             "destination": "RestEndpoint",
             "template": "minimal-ccd-event-message-probate.json",
             "replacements": {
-              "EventId": "handleEvidence",
+              "EventId": "boResolveStop",
               "NewStateId": "CasePrinted",
               "AdditionalData": {
                 "Data": {
