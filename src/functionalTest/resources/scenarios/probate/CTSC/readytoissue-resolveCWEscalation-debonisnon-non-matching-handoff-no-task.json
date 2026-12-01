@@ -1,5 +1,5 @@
 {
-  "description": "BOReadyToIssue handleEvidence non matching Hand Off - No Task",
+  "description": "BOReadyToIssue resolveCWEscalation non matching Hand Off - No Task",
   "enabled": true,
   "jurisdiction": "PROBATE",
   "caseType": "GrantOfRepresentation",
@@ -33,7 +33,7 @@
             "destination": "RestEndpoint",
             "template": "minimal-ccd-event-message-probate.json",
             "replacements": {
-              "EventId": "handleEvidence",
+              "EventId": "resolveCWEscalation",
               "NewStateId": "BOReadyToIssue",
               "AdditionalData": {
                 "Data": {
@@ -47,7 +47,8 @@
                         "caseHandoffReason": "OtherReason"
                       }
                     }
-                  ]
+                  ],
+                  "waHandoffReasonList": []
                 }
               }
             }

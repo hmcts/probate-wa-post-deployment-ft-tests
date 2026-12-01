@@ -1,5 +1,5 @@
 {
-  "description": "BOReadyToIssue handleEvidence DeBonisNon - CLAIM closeExamineDigitalCaseProbate CLOSE",
+  "description": "GOP CasePrinted handleEvidence false waHandoffReasonList DeBonisNon - CLAIM COMPLETE",
   "enabled": true,
   "jurisdiction": "PROBATE",
   "caseType": "GrantOfRepresentation",
@@ -33,19 +33,27 @@
             "template": "minimal-ccd-event-message-probate.json",
             "replacements": {
               "EventId": "handleEvidence",
-              "NewStateId": "BOReadyToIssue",
+              "NewStateId": "CasePrinted",
               "AdditionalData": {
                 "Data": {
                 "evidenceHandled": false,
                 "caseType": "gop",
                 "caseHandedOffToLegacySite": true,
-                "boHandoffReasonList": [
+                "waHandoffReasonList": [
                   {
                     "id": "df3be732-2172-49da-80fe-cad8586e4928",
                     "value": {
                       "caseHandoffReason": "DeBonisNon"
                     }
                   },
+                  {
+                    "id": "dddbe732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "OtherReason"
+                    }
+                  }
+                ],
+                "boHandoffReasonList": [
                   {
                     "id": "dddbe732-2172-49da-80fe-cad8586e4928",
                     "value": {
@@ -77,10 +85,10 @@
                 "test_meta_data": [
                   {
                     "key": "role_data_reference",
-                    "value": "ExamineDeBonisNon"
+                    "value": "ExamineDeBonisNonCasePrinted"
                   }
                 ],
-                "type": "ExamineDeBonisNon",
+                "type": "ExamineDeBonisNonCasePrinted",
                 "name": "Examine - De Bonis Non",
                 "minor_priority": 500,
                 "major_priority": 5000,
@@ -108,7 +116,7 @@
         },
         "roleData": [
           {
-            "key": "ExamineDeBonisNon",
+            "key": "ExamineDeBonisNonCasePrinted",
             "numberOfRolesAvailable": 2,
             "roles": [
               {
@@ -175,10 +183,10 @@
                   "test_meta_data": [
                     {
                       "key": "role_data_reference",
-                      "value": "ExamineDeBonisNon"
+                      "value": "ExamineDeBonisNonCasePrinted"
                     }
                   ],
-                  "type": "ExamineDeBonisNon",
+                  "type": "ExamineDeBonisNonCasePrinted",
                   "name": "Examine - De Bonis Non",
                   "minor_priority": 500,
                   "major_priority": 5000,
@@ -207,7 +215,7 @@
           },
           "roleData": [
             {
-              "key": "ExamineDeBonisNon",
+              "key": "ExamineDeBonisNonCasePrinted",
               "numberOfRolesAvailable": 2,
               "roles": [
                 {
@@ -249,7 +257,8 @@
     {
       "request": {
         "credentials": {
-          "key": "systemupdate"
+          "key": "team-leader",
+          "granularPermission": true
         },
         "input": {
           "eventMessages": [
@@ -257,7 +266,7 @@
               "destination": "RestEndpoint",
               "template": "minimal-ccd-event-message-probate.json",
               "replacements": {
-                "EventId": "closeExamineDigitalCaseProbate",
+                "EventId": "closeReadyToIssueHandOffs",
                 "PreviousStateId": "BOReadyToIssue",
                 "NewStateId": "BOReadyToIssue"
               }

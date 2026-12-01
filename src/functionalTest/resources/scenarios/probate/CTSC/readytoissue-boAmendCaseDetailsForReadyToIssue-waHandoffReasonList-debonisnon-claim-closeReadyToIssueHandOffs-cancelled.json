@@ -1,5 +1,5 @@
 {
-  "description": "BOReadyToIssue boAmendCaseDetailsForReadyToIssue false waHandoffReasonList DeBonisNon - CLAIM COMPLETE",
+  "description": "BOReadyToIssue boAmendCaseDetailsForReadyToIssue waHandoffReasonList DeBonisNon - CLAIM COMPLETE",
   "enabled": true,
   "jurisdiction": "PROBATE",
   "caseType": "GrantOfRepresentation",

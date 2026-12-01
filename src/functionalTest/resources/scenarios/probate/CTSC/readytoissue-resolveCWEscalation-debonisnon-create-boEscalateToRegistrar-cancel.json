@@ -1,5 +1,5 @@
 {
-  "description": "BOReadyToIssue handleEvidence DeBonisNon - Create closeReadyToIssueHandOffs and cancel tasks",
+  "description": "BOReadyToIssue resolveCWEscalation DeBonisNon - Create boEscalateToRegistrar and cancel tasks",
   "enabled": true,
   "jurisdiction": "PROBATE",
   "caseType": "GrantOfRepresentation",
@@ -33,7 +33,7 @@
             "destination": "RestEndpoint",
             "template": "minimal-ccd-event-message-probate.json",
             "replacements": {
-              "EventId": "handleEvidence",
+              "EventId": "resolveCWEscalation",
               "NewStateId": "BOReadyToIssue",
               "AdditionalData": {
                 "Data": {
@@ -53,7 +53,8 @@
                         "caseHandoffReason": "OtherReason"
                       }
                     }
-                  ]
+                  ],
+                  "waHandoffReasonList": []
                 }
               }
             }
@@ -163,7 +164,7 @@
               "destination": "RestEndpoint",
               "template": "minimal-ccd-event-message-probate.json",
               "replacements": {
-                "EventId": "closeReadyToIssueHandOffs",
+                "EventId": "boEscalateToRegistrar",
                 "PreviousStateId": "BOReadyToIssue",
                 "NewStateId": "BOReadyToIssue"
               }
