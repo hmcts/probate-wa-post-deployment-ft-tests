@@ -1,6 +1,6 @@
 {
-  "description": "Intestacy BOCaseQA changeState ReviewQACaseIntestacy CREATE COMPLETE",
-  "enabled": true,
+  "description": "Intermittent Intestacy BOCaseQA changeState ReviewQACaseIntestacy CREATE COMPLETE",
+  "enabled": false,
   "jurisdiction": "PROBATE",
   "caseType": "GrantOfRepresentation",
   "options": {

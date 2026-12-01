@@ -58,7 +58,8 @@
                   "Data": {
                     "evidenceHandled": false,
                     "caseType": "someThing",
-                    "boHandoffReasonList": []
+                    "boHandoffReasonList": [],
+                    "createTask": true
                   }
                 }
               }
