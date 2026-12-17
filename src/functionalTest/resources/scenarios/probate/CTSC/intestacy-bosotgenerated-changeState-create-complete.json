@@ -109,7 +109,7 @@
                   "name": "Redeclaration",
                   "minor_priority": 500,
                   "major_priority": 5000,
-                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+10_WORKING_DAYS}",
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
                   "description": "[Send Redec Notification](/cases/case-details/${[CASE_REFERENCE]}/trigger/boNotifyRedeclarationSOT)"
                 }
               ]

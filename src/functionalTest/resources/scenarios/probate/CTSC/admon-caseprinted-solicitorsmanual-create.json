@@ -59,7 +59,7 @@
                       "value": "ExamineDigitalCaseAdmonWill"
                     }
                   ],
-                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+10_WORKING_DAYS}",
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
                   "type": "ExamineDigitalCaseAdmonWill",
                   "name": "Examine Digital Case - Admon",
                   "minor_priority": 500,
