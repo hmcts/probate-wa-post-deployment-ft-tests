@@ -1,0 +1,1470 @@
+{
+  "description": "BOReadyToIssue resolveCWEscalation All Hand Off Reasons - CLAIM COMPLETE",
+  "enabled": true,
+  "jurisdiction": "PROBATE",
+  "caseType": "GrantOfRepresentation",
+  "options": {
+    "taskRetrievalApi": "task-management-api"
+  },
+  "required": {
+    "credentials": {
+      "key": "systemupdate"
+    },
+    "ccd": [
+      {
+        "eventId": "applyforGrantPaperApplicationMan",
+        "caseData": {
+          "template": "minimal-probate.json",
+          "replacements": {
+          }
+        }
+      }
+    ]
+  },
+  "before": {
+    "request": {
+      "credentials": {
+        "key": "caseworker"
+      },
+      "input": {
+        "eventMessages": [
+          {
+            "destination": "RestEndpoint",
+            "template": "minimal-ccd-event-message-probate.json",
+            "replacements": {
+              "EventId": "resolveCWEscalation",
+              "NewStateId": "BOReadyToIssue",
+              "AdditionalData": {
+                "Data": {
+                "evidenceHandled": false,
+                "caseType": "gop",
+                "caseHandedOffToLegacySite": true,
+                "boHandoffReasonList": [
+                  {
+                    "id": "0f3be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "DeBonisNon"
+                    }
+                  },
+                  {
+                    "id": "1f3be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "WindrushScheme"
+                    }
+                  },
+                  {
+                    "id": "2f3be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "FiatWill"
+                    }
+                  },
+                  {
+                    "id": "3f3be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "IBCA"
+                    }
+                  },
+                  {
+                    "id": "4f3be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "WillCodicilNotated"
+                    }
+                  },
+                  {
+                    "id": "5f3be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "WitnessInterview"
+                    }
+                  },
+                  {
+                    "id": "6f3be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "HorizonScheme"
+                    }
+                  },
+                  {
+                    "id": "7f3be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "DoubleProbate"
+                    }
+                  },
+                  {
+                    "id": "8f3be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "IncapacityRule35"
+                    }
+                  },
+                  {
+                    "id": "9f3be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "LeadingFollowing Grants"
+                    }
+                  },
+                  {
+                    "id": "103be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "RectifyWillCodicil"
+                    }
+                  },
+                  {
+                    "id": "113be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "CodicilMis"
+                    }
+                  },
+                  {
+                    "id": "123be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "IBIS"
+                    }
+                  },
+                  {
+                    "id": "133be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "Section116"
+                    }
+                  },
+                  {
+                    "id": "143be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "POA"
+                    }
+                  },
+                  {
+                    "id": "143be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "ResealForeignGrant"
+                    }
+                  },
+                  {
+                    "id": "143be732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "LostWill"
+                    }
+                  },
+                  {
+                    "id": "dddbe732-2172-49da-80fe-cad8586e4928",
+                    "value": {
+                      "caseHandoffReason": "OtherReason"
+                    }
+                  }
+                ],
+                "waHandoffReasonList": []
+              }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "expectations": [
+      {
+        "credentials": {
+          "key": "CTSC-Administrator"
+        },
+        "status": 200,
+        "numberOfTasksAvailable": 18,
+        "taskData": {
+          "template": "minimal-task-response-probate.json",
+          "replacements": {
+            "tasks": [
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineCodicilMis"
+                  }
+                ],
+                "type": "ExamineCodicilMis",
+                "name": "Examine - Codicil Mis-Recital",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineDeBonisNon"
+                  }
+                ],
+                "type": "ExamineDeBonisNon",
+                "name": "Examine - De Bonis Non",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineDoubleProbate"
+                  }
+                ],
+                "type": "ExamineDoubleProbate",
+                "name": "Examine - Double Probate",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineFiatWill"
+                  }
+                ],
+                "type": "ExamineFiatWill",
+                "name": "Examine - Fiat Will",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineHorizonScheme"
+                  }
+                ],
+                "type": "ExamineHorizonScheme",
+                "name": "Examine - Horizon Scheme",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineIncapacityRule35"
+                  }
+                ],
+                "type": "ExamineIncapacityRule35",
+                "name": "Examine - Incapacity rule 35",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineIBCA"
+                  }
+                ],
+                "type": "ExamineIBCA",
+                "name": "Examine - Infected Blood Compensation Authority",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineIBIS"
+                  }
+                ],
+                "type": "ExamineIBIS",
+                "name": "Examine - Infected Blood Interim Scheme",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineLeadingFollowing Grants"
+                  }
+                ],
+                "type": "ExamineLeadingFollowing Grants",
+                "name": "Examine - Leading or following Grants",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineLostWill"
+                  }
+                ],
+                "type": "ExamineLostWill",
+                "name": "Examine - Lost Will or Codicil",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExaminePOA"
+                  }
+                ],
+                "type": "ExaminePOA",
+                "name": "Examine - Power of Attorney (POA)",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineRectifyWillCodicil"
+                  }
+                ],
+                "type": "ExamineRectifyWillCodicil",
+                "name": "Examine - Rectify a Will or Codicil",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineResealForeignGrant"
+                  }
+                ],
+                "type": "ExamineResealForeignGrant",
+                "name": "Examine - Reseal Foreign Grant",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineSection116"
+                  }
+                ],
+                "type": "ExamineSection116",
+                "name": "Examine - Section 116",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineWillCodicilNotated"
+                  }
+                ],
+                "type": "ExamineWillCodicilNotated",
+                "name": "Examine - Will or Codicil to be Notated",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineWindrushScheme"
+                  }
+                ],
+                "type": "ExamineWindrushScheme",
+                "name": "Examine - Windrush Scheme",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineWitnessInterview"
+                  }
+                ],
+                "type": "ExamineWitnessInterview",
+                "name": "Examine - Witness Interview",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              },
+              {
+                "task_state": "unassigned",
+                "task_system": "SELF",
+                "test_meta_data": [
+                  {
+                    "key": "role_data_reference",
+                    "value": "ExamineDigitalCaseProbate"
+                  }
+                ],
+                "type": "ExamineDigitalCaseProbate",
+                "name": "Examine Digital Case - Probate",
+                "minor_priority": 500,
+                "major_priority": 5000,
+                "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+              }
+            ]
+          }
+        },
+        "roleData": [
+          {
+            "key": "ExamineDeBonisNon",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:DeBonisNon"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:DeBonisNon"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineWindrushScheme",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:WindrushScheme"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:WindrushScheme"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineFiatWill",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:FiatWill"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:FiatWill"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineIBCA",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:InfectedBloodCompensationAuthority"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:InfectedBloodCompensationAuthority"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineWillCodicilNotated",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:WillOrCodicilToBeNotated"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:WillOrCodicilToBeNotated"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineWitnessInterview",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:WitnessInterview"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:WitnessInterview"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineHorizonScheme",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:HorizonScheme"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:HorizonScheme"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineDoubleProbate",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:DoubleProbate"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:DoubleProbate"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineIncapacityRule35",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:IncapacityUnder_Rule35"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:IncapacityUnder_Rule35"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineLeadingFollowing Grants",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:LeadingFollowingGrants"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:LeadingFollowingGrants"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineRectifyWillCodicil",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:RectifyWillOrCodicil"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:RectifyWillOrCodicil"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineCodicilMis",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:CodicilMisRecital"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:CodicilMisRecital"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineIBIS",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:InfectedBloodInterimScheme"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:InfectedBloodInterimScheme"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineSection116",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:Section116"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:Section116"]
+              }
+            ]
+          },
+          {
+            "key": "ExaminePOA",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:PowerOfAttorney"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:PowerOfAttorney"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineResealForeignGrant",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:ResealForeignGrant"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:ResealForeignGrant"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineLostWill",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:LostWillCodicil"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:LostWillCodicil"]
+              }
+            ]
+          },
+          {
+            "key": "ExamineDigitalCaseProbate",
+            "numberOfRolesAvailable": 2,
+            "roles": [
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:ProbateExamining"]
+              },
+              {
+                "role_category": "CTSC",
+                "role_name": "ctsc-team-leader",
+                "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                "authorisations": ["SKILL:ABA6:ProbateExamining"]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tests": [
+    {
+      "request": {
+        "type": "CLAIM",
+        "credentials": {
+          "key": "team-leader",
+          "granularPermission": true
+        }
+      },
+      "expectations": [
+        {
+          "credentials": {
+            "key": "CTSC-Administrator",
+            "granularPermission": true
+          },
+          "status": 200,
+          "numberOfTasksAvailable": 18,
+          "taskData": {
+            "template": "minimal-task-response-probate.json",
+            "replacements": {
+              "tasks": [
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineCodicilMis"
+                    }
+                  ],
+                  "type": "ExamineCodicilMis",
+                  "name": "Examine - Codicil Mis-Recital",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineDeBonisNon"
+                    }
+                  ],
+                  "type": "ExamineDeBonisNon",
+                  "name": "Examine - De Bonis Non",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineDoubleProbate"
+                    }
+                  ],
+                  "type": "ExamineDoubleProbate",
+                  "name": "Examine - Double Probate",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineFiatWill"
+                    }
+                  ],
+                  "type": "ExamineFiatWill",
+                  "name": "Examine - Fiat Will",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineHorizonScheme"
+                    }
+                  ],
+                  "type": "ExamineHorizonScheme",
+                  "name": "Examine - Horizon Scheme",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineIncapacityRule35"
+                    }
+                  ],
+                  "type": "ExamineIncapacityRule35",
+                  "name": "Examine - Incapacity rule 35",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineIBCA"
+                    }
+                  ],
+                  "type": "ExamineIBCA",
+                  "name": "Examine - Infected Blood Compensation Authority",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineIBIS"
+                    }
+                  ],
+                  "type": "ExamineIBIS",
+                  "name": "Examine - Infected Blood Interim Scheme",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineLeadingFollowing Grants"
+                    }
+                  ],
+                  "type": "ExamineLeadingFollowing Grants",
+                  "name": "Examine - Leading or following Grants",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineLostWill"
+                    }
+                  ],
+                  "type": "ExamineLostWill",
+                  "name": "Examine - Lost Will or Codicil",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExaminePOA"
+                    }
+                  ],
+                  "type": "ExaminePOA",
+                  "name": "Examine - Power of Attorney (POA)",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineRectifyWillCodicil"
+                    }
+                  ],
+                  "type": "ExamineRectifyWillCodicil",
+                  "name": "Examine - Rectify a Will or Codicil",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineResealForeignGrant"
+                    }
+                  ],
+                  "type": "ExamineResealForeignGrant",
+                  "name": "Examine - Reseal Foreign Grant",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineSection116"
+                    }
+                  ],
+                  "type": "ExamineSection116",
+                  "name": "Examine - Section 116",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineWillCodicilNotated"
+                    }
+                  ],
+                  "type": "ExamineWillCodicilNotated",
+                  "name": "Examine - Will or Codicil to be Notated",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineWindrushScheme"
+                    }
+                  ],
+                  "type": "ExamineWindrushScheme",
+                  "name": "Examine - Windrush Scheme",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineWitnessInterview"
+                    }
+                  ],
+                  "type": "ExamineWitnessInterview",
+                  "name": "Examine - Witness Interview",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                },
+                {
+                  "task_state": "assigned",
+                  "task_system": "SELF",
+                  "assignee": "{$ASSIGNEE_ID}",
+                  "test_meta_data": [
+                    {
+                      "key": "role_data_reference",
+                      "value": "ExamineDigitalCaseProbate"
+                    }
+                  ],
+                  "type": "ExamineDigitalCaseProbate",
+                  "name": "Examine Digital Case - Probate",
+                  "minor_priority": 500,
+                  "major_priority": 5000,
+                  "due_date": "{$VERIFIER-ZONED_DATETIME_TODAY+11_WORKING_DAYS}",
+                  "description": "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Select For QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boSelectForQA)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)"
+                }
+              ]
+            }
+          },
+          "roleData": [
+            {
+              "key": "ExamineDeBonisNon",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:DeBonisNon"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:DeBonisNon"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineWindrushScheme",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:WindrushScheme"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:WindrushScheme"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineFiatWill",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:FiatWill"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:FiatWill"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineIBCA",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:InfectedBloodCompensationAuthority"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:InfectedBloodCompensationAuthority"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineWillCodicilNotated",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:WillOrCodicilToBeNotated"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:WillOrCodicilToBeNotated"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineWitnessInterview",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:WitnessInterview"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:WitnessInterview"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineHorizonScheme",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:HorizonScheme"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:HorizonScheme"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineDoubleProbate",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:DoubleProbate"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:DoubleProbate"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineIncapacityRule35",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:IncapacityUnder_Rule35"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:IncapacityUnder_Rule35"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineLeadingFollowing Grants",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:LeadingFollowingGrants"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:LeadingFollowingGrants"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineRectifyWillCodicil",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:RectifyWillOrCodicil"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:RectifyWillOrCodicil"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineCodicilMis",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:CodicilMisRecital"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:CodicilMisRecital"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineIBIS",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:InfectedBloodInterimScheme"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:InfectedBloodInterimScheme"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineSection116",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:Section116"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:Section116"]
+                }
+              ]
+            },
+            {
+              "key": "ExaminePOA",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:PowerOfAttorney"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:PowerOfAttorney"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineResealForeignGrant",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:ResealForeignGrant"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:ResealForeignGrant"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineLostWill",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:LostWillCodicil"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:LostWillCodicil"]
+                }
+              ]
+            },
+            {
+              "key": "ExamineDigitalCaseProbate",
+              "numberOfRolesAvailable": 2,
+              "roles": [
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:ProbateExamining"]
+                },
+                {
+                  "role_category": "CTSC",
+                  "role_name": "ctsc-team-leader",
+                  "permissions": [ "Read", "Own", "Claim", "Unclaim", "Manage", "Complete", "Cancel", "Assign", "Unassign" ],
+                  "authorisations": ["SKILL:ABA6:ProbateExamining"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "request": {
+        "type": "COMPLETE",
+        "credentials": {
+          "key": "team-leader",
+          "granularPermission": true
+        }
+      },
+      "expectations": [
+        {
+          "credentials": {
+            "key": "CTSC-Administrator",
+            "granularPermission": true
+          },
+          "status": 200,
+          "numberOfTasksAvailable": 0
+        }
+      ]
+    }
+  ]
+}
